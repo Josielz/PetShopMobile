@@ -168,6 +168,126 @@
   margin-top: 8px;
 }
 
+.admin-user small {
+  color: #788397;
+  font-weight: normal;
+}
+
+.admin-card strong.admin-card-text {
+  font-size: 22px;
+}
+
+/* ALERTA DE ERRO */
+.admin-alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background: #fdecea;
+  color: #a93226;
+  border: 1px solid #f5c6c0;
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.admin-alert button,
+.admin-panel-header button {
+  background: #f5c928;
+  color: #101c35;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.admin-panel-header button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* PAINÉIS (SERVIÇOS E PERFIL) */
+.admin-panel {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #0000000d;
+}
+
+.admin-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.admin-panel-header h2 {
+  color: #101c35;
+  font-size: 22px;
+}
+
+.admin-empty {
+  color: #788397;
+  padding: 20px 0;
+}
+
+.admin-table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.admin-table th {
+  color: #69758a;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.admin-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.admin-badge.ativo {
+  background: #e3f6e8;
+  color: #1e8449;
+}
+
+.admin-badge.inativo {
+  background: #f2f3f5;
+  color: #69758a;
+}
+
+.admin-profile {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 14px 20px;
+}
+
+.admin-profile dt {
+  color: #69758a;
+  font-weight: bold;
+}
+
+.admin-profile dd {
+  color: #101c35;
+}
+
 /* TELAS MENORES */
 @media (max-width: 1100px) {
   .admin-cards {
@@ -196,6 +316,15 @@
   }
 
   .admin-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-alert {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-profile {
     grid-template-columns: 1fr;
   }
 }

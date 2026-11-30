@@ -22,7 +22,13 @@ function carregarListaStorage(chave) {
   }
 }
 
-function AdminDashboard({ tipoAcesso = 'admin', usuarioLogado = '', onLogout }) {
+function AdminDashboard({
+  token,
+  user = null,
+  tipoAcesso = 'admin',
+  usuarioLogado = '',
+  onLogout,
+}) {
   const [abaAtiva, setAbaAtiva] = useState('visao-geral');
   const [funcionarios, setFuncionarios] = useState(() =>
     carregarListaStorage(STORAGE_KEYS.funcionarios)
@@ -46,8 +52,11 @@ function AdminDashboard({ tipoAcesso = 'admin', usuarioLogado = '', onLogout }) 
     localStorage.setItem(STORAGE_KEYS.produtos, JSON.stringify(produtos));
   }, [produtos]);
 
+  const roleAtual = user?.role || user?.perfil || tipoAcesso;
   const perfilLabel =
-    tipoAcesso === 'funcionario' ? 'Funcionário' : 'Administrador';
+    user?.nome ||
+    (roleAtual === 'funcionario' ? 'Funcionário' : 'Administrador');
+  const usuarioExibido = user?.email || user?.nome || usuarioLogado || perfilLabel;
 
   const handleSair = () => {
     localStorage.removeItem('token');
@@ -181,8 +190,9 @@ function AdminDashboard({ tipoAcesso = 'admin', usuarioLogado = '', onLogout }) 
           <Funcionario
             funcionarios={funcionarios}
             setFuncionarios={setFuncionarios}
-            tipoAcesso={tipoAcesso}
-            usuarioLogado={usuarioLogado}
+            tipoAcesso={roleAtual}
+            usuarioLogado={usuarioExibido}
+            token={token}
           />
         )}
 
@@ -190,8 +200,9 @@ function AdminDashboard({ tipoAcesso = 'admin', usuarioLogado = '', onLogout }) 
           <Pet
             pets={pets}
             setPets={setPets}
-            tipoAcesso={tipoAcesso}
-            usuarioLogado={usuarioLogado}
+            tipoAcesso={roleAtual}
+            usuarioLogado={usuarioExibido}
+            token={token}
           />
         )}
 
@@ -199,8 +210,9 @@ function AdminDashboard({ tipoAcesso = 'admin', usuarioLogado = '', onLogout }) 
           <Produto
             produtos={produtos}
             setProdutos={setProdutos}
-            tipoAcesso={tipoAcesso}
-            usuarioLogado={usuarioLogado}
+            tipoAcesso={roleAtual}
+            usuarioLogado={usuarioExibido}
+            token={token}
           />
         )}
 
@@ -209,8 +221,9 @@ function AdminDashboard({ tipoAcesso = 'admin', usuarioLogado = '', onLogout }) 
             funcionarios={funcionarios}
             pets={pets}
             produtos={produtos}
-            tipoAcesso={tipoAcesso}
-            usuarioLogado={usuarioLogado}
+            tipoAcesso={roleAtual}
+            usuarioLogado={usuarioExibido}
+            token={token}
           />
         )}
       </main>

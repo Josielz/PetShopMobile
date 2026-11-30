@@ -104,3 +104,18 @@ body {
   font-size: 11px;
   margin-top: 25px;
 }
+
+.login-card button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.login-error {
+  color: #c0392b;
+  font-size: 14px;
+}
+
+.login-loading {
+  color: white;
+  font-size: 18px;
+}
