@@ -1,0 +1,387 @@
+.cad-prod-wrapper {
+  min-height: 100%;
+  background-color: #f4f6f9;
+  padding: 24px;
+  border-radius: 12px;
+  color: #1e293b;
+}
+
+/* Cabeçalho */
+.cad-prod-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.cad-prod-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+}
+
+.cad-prod-subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+.cad-prod-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cad-prod-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+}
+
+.cad-prod-back-btn:hover {
+  background-color: #f8fafc;
+}
+
+.cad-prod-user-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+}
+
+/* Estrutura do Formulário */
+.cad-prod-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cad-prod-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.cad-prod-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  padding-bottom: 10px;
+  margin: 0 0 16px 0;
+  border-bottom: 2px solid #facc15;
+}
+
+/* Dados do Produto */
+.cad-prod-dados-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.cad-prod-dados-left,
+.cad-prod-dados-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Preços e Estoque */
+.cad-prod-fields-4col {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Outras Informações */
+.cad-prod-other-grid {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* Campos e Ícones */
+.cad-prod-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cad-prod-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.cad-prod-required {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.cad-prod-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cad-prod-input-icon {
+  position: absolute;
+  left: 12px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.cad-prod-icon-amber {
+  color: #d97706;
+}
+
+.cad-prod-mini-badge {
+  position: absolute;
+  left: 11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.cad-prod-badge-slate {
+  background-color: #64748b;
+}
+
+.cad-prod-badge-amber {
+  background-color: #d97706;
+}
+
+.cad-prod-select-chevron {
+  position: absolute;
+  right: 12px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.cad-prod-input,
+.cad-prod-select {
+  width: 100%;
+  padding: 10px 12px 10px 38px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #1e293b;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.cad-prod-input-plain {
+  padding-left: 12px;
+}
+
+.cad-prod-select {
+  appearance: none;
+  padding-right: 34px;
+  cursor: pointer;
+}
+
+.cad-prod-input::placeholder,
+.cad-prod-select::placeholder {
+  color: #94a3b8;
+}
+
+.cad-prod-input:focus,
+.cad-prod-select:focus,
+.cad-prod-textarea-small:focus,
+.cad-prod-textarea-obs:focus {
+  border-color: #2563eb;
+}
+
+/* Textareas */
+.cad-prod-textarea-wrap {
+  position: relative;
+  display: flex;
+}
+
+.cad-prod-textarea-icon {
+  position: absolute;
+  left: 12px;
+  top: 11px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.cad-prod-textarea-small {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  padding: 9px 12px 9px 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: #1e293b;
+  background-color: #ffffff;
+  outline: none;
+}
+
+.cad-prod-textarea-obs {
+  width: 100%;
+  min-height: 78px;
+  resize: vertical;
+  padding: 9px 12px 9px 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: #1e293b;
+  background-color: #ffffff;
+  outline: none;
+}
+
+.cad-prod-textarea-small::placeholder,
+.cad-prod-textarea-obs::placeholder {
+  color: #94a3b8;
+}
+
+.cad-prod-char-count {
+  text-align: right;
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+/* Status */
+.cad-prod-status-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.cad-prod-status-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background-color: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.cad-prod-status-ativo {
+  background-color: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+.cad-prod-status-inativo {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+/* Rodapé com Limpar e Salvar Produto */
+.cad-prod-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.cad-prod-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cad-prod-clear-btn:hover {
+  background-color: #f8fafc;
+}
+
+.cad-prod-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background-color: #facc15;
+  color: #0f172a;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cad-prod-save-btn:hover {
+  background-color: #eab308;
+}
+
+/* Responsividade */
+@media (max-width: 1080px) {
+  .cad-prod-fields-4col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cad-prod-other-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .cad-prod-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cad-prod-dados-grid,
+  .cad-prod-fields-4col {
+    grid-template-columns: 1fr;
+  }
+
+  .cad-prod-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .cad-prod-clear-btn,
+  .cad-prod-save-btn {
+    justify-content: center;
+  }
+}

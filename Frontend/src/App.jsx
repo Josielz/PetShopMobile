@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import './App.css'
 import AdminDashboard from './adminDashboard'
@@ -8,28 +7,48 @@ function App() {
   const [usuario, setUsuario] = useState('')
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState('')
+  const [autenticado, setAutenticado] = useState(false)
 
   const handleLogin = (e) => {
     e.preventDefault()
     setErro('')
 
-    if (
+    const usuarioLimpo = usuario.trim()
+
+    const adminValido =
       tipoAcesso === 'admin' &&
-      usuario === 'admin' &&
+      usuarioLimpo === 'admin' &&
       senha === 'Admin@123'
-    ) {
+
+    const funcionarioValido =
+      tipoAcesso === 'funcionario' &&
+      usuarioLimpo === 'funcionario' &&
+      senha === 'Func@123'
+
+    if (adminValido || funcionarioValido) {
+      setAutenticado(true)
       return
     }
 
-    setErro('Usuário ou senha incorretos!')
+    setErro('Tipo de acesso, usuário ou senha incorretos!')
   }
 
-  if (
-    tipoAcesso === 'admin' &&
-    usuario === 'admin' &&
-    senha === 'Admin@123'
-  ) {
-    return <AdminDashboard />
+  const handleLogout = () => {
+    setAutenticado(false)
+    setTipoAcesso('')
+    setUsuario('')
+    setSenha('')
+    setErro('')
+  }
+
+  if (autenticado) {
+    return (
+      <AdminDashboard
+        tipoAcesso={tipoAcesso}
+        usuarioLogado={usuario}
+        onLogout={handleLogout}
+      />
+    )
   }
 
   return (

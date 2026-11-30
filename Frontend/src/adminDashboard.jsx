@@ -1,86 +1,218 @@
-import './AdminDashboard.css';
+import { useState, useEffect } from 'react';
+import './adminDashboard.css';
+import Funcionario from './Funcionario';
+import Pet from './Pet';
+import Produto from './Produto';
+import Relatorios from './Relatorios';
 
-function AdminDashboard() {
+const STORAGE_KEYS = {
+  funcionarios: 'petshop_funcionarios',
+  pets: 'petshop_pets',
+  produtos: 'petshop_produtos',
+};
+
+function carregarListaStorage(chave) {
+  try {
+    const salvo = localStorage.getItem(chave);
+    if (!salvo) return [];
+    const parsed = JSON.parse(salvo);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function AdminDashboard({ tipoAcesso = 'admin', usuarioLogado = '', onLogout }) {
+  const [abaAtiva, setAbaAtiva] = useState('visao-geral');
+  const [funcionarios, setFuncionarios] = useState(() =>
+    carregarListaStorage(STORAGE_KEYS.funcionarios)
+  );
+  const [pets, setPets] = useState(() =>
+    carregarListaStorage(STORAGE_KEYS.pets)
+  );
+  const [produtos, setProdutos] = useState(() =>
+    carregarListaStorage(STORAGE_KEYS.produtos)
+  );
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.funcionarios, JSON.stringify(funcionarios));
+  }, [funcionarios]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.pets, JSON.stringify(pets));
+  }, [pets]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.produtos, JSON.stringify(produtos));
+  }, [produtos]);
+
+  const perfilLabel =
+    tipoAcesso === 'funcionario' ? 'Funcionário' : 'Administrador';
+
+  const handleSair = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('usuario');
+    localStorage.removeItem('adminAutenticado');
+
+    if (typeof onLogout === 'function') {
+      onLogout();
+    } else {
+      console.log('Logout acionado: conecte a prop onLogout no App.jsx para voltar à tela de login.');
+    }
+  };
+
   return (
     <div className="admin-container">
-
       {/* MENU LATERAL */}
       <aside className="admin-sidebar">
-
         <div className="admin-logo">
           <h2>🐾 PetShop</h2>
           <p>Sistema de Gerenciamento</p>
         </div>
 
         <nav className="admin-menu">
-          <button className="active">🏠 Visão geral</button>
-          <button>👥 Funcionários</button>
-          <button>🐶 Clientes</button>
-          <button>📦 Produtos</button>
-          <button>📊 Relatórios</button>
+          <button
+            type="button"
+            className={abaAtiva === 'visao-geral' ? 'active' : ''}
+            onClick={() => setAbaAtiva('visao-geral')}
+          >
+            🏠 Visão geral
+          </button>
+
+          <button
+            type="button"
+            className={abaAtiva === 'funcionarios' ? 'active' : ''}
+            onClick={() => setAbaAtiva('funcionarios')}
+          >
+            👥 Funcionários
+          </button>
+
+          <button
+            type="button"
+            className={abaAtiva === 'pets' ? 'active' : ''}
+            onClick={() => setAbaAtiva('pets')}
+          >
+            🐶 Pets
+          </button>
+
+          <button
+            type="button"
+            className={abaAtiva === 'produtos' ? 'active' : ''}
+            onClick={() => setAbaAtiva('produtos')}
+          >
+            📦 Produtos
+          </button>
+
+          <button
+            type="button"
+            className={abaAtiva === 'relatorios' ? 'active' : ''}
+            onClick={() => setAbaAtiva('relatorios')}
+          >
+            📊 Relatórios
+          </button>
         </nav>
 
-        <button className="logout-button">
+        <button
+          type="button"
+          className="logout-button"
+          onClick={handleSair}
+        >
           ↪ Sair do sistema
         </button>
-
       </aside>
 
       {/* CONTEÚDO PRINCIPAL */}
       <main className="admin-main">
+        {abaAtiva === 'visao-geral' && (
+          <>
+            <header className="admin-header">
+              <div>
+                <h1>Painel Administrativo</h1>
+                <p>Bem-vindo ao sistema de gerenciamento!</p>
+              </div>
 
-        <header className="admin-header">
-          <div>
-            <h1>Painel Administrativo</h1>
-            <p>Bem-vindo ao sistema de gerenciamento!</p>
-          </div>
+              <div className="admin-user">
+                👤 {perfilLabel}
+              </div>
+            </header>
 
-          <div className="admin-user">
-            👤 Administrador
-          </div>
-        </header>
+            <section className="admin-welcome">
+              <h2>Olá, {perfilLabel}!</h2>
+              <p>
+                Acompanhe as principais informações
+                do seu PetShop.
+              </p>
+            </section>
 
-        <section className="admin-welcome">
-          <h2>Olá, Administrador! 👋</h2>
-          <p>
-            Acompanhe as principais informações
-            do seu PetShop.
-          </p>
-        </section>
+            {/* INDICADORES */}
+            <section className="admin-cards">
+              <div className="admin-card">
+                <span>👥</span>
+                <h3>Funcionários</h3>
+                <strong>{funcionarios.length}</strong>
+                <p>Funcionários cadastrados</p>
+              </div>
 
-        {/* INDICADORES */}
-        <section className="admin-cards">
+              <div className="admin-card">
+                <span>🐶</span>
+                <h3>Pets</h3>
+                <strong>{pets.length}</strong>
+                <p>Pets cadastrados</p>
+              </div>
 
-          <div className="admin-card">
-            <span>👥</span>
-            <h3>Funcionários</h3>
-            <strong>0</strong>
-            <p>Funcionários cadastrados</p>
-          </div>
+              <div className="admin-card">
+                <span>📦</span>
+                <h3>Produtos</h3>
+                <strong>{produtos.length}</strong>
+                <p>Produtos cadastrados</p>
+              </div>
 
-          <div className="admin-card">
-            <span>🐶</span>
-            <h3>Clientes</h3>
-            <strong>0</strong>
-            <p>Clientes cadastrados</p>
-          </div>
+              <div className="admin-card">
+                <span>📊</span>
+                <h3>Relatórios</h3>
+                <strong>{funcionarios.length + pets.length + produtos.length}</strong>
+                <p>Registros contabilizados</p>
+              </div>
+            </section>
+          </>
+        )}
 
-          <div className="admin-card">
-            <span>📦</span>
-            <h3>Produtos</h3>
-            <strong>0</strong>
-            <p>Produtos cadastrados</p>
-          </div>
+        {abaAtiva === 'funcionarios' && (
+          <Funcionario
+            funcionarios={funcionarios}
+            setFuncionarios={setFuncionarios}
+            tipoAcesso={tipoAcesso}
+            usuarioLogado={usuarioLogado}
+          />
+        )}
 
-          <div className="admin-card">
-            <span>📊</span>
-            <h3>Relatórios</h3>
-            <strong>0</strong>
-            <p>Relatórios disponíveis</p>
-          </div>
+        {abaAtiva === 'pets' && (
+          <Pet
+            pets={pets}
+            setPets={setPets}
+            tipoAcesso={tipoAcesso}
+            usuarioLogado={usuarioLogado}
+          />
+        )}
 
-        </section>
+        {abaAtiva === 'produtos' && (
+          <Produto
+            produtos={produtos}
+            setProdutos={setProdutos}
+            tipoAcesso={tipoAcesso}
+            usuarioLogado={usuarioLogado}
+          />
+        )}
 
+        {abaAtiva === 'relatorios' && (
+          <Relatorios
+            funcionarios={funcionarios}
+            pets={pets}
+            produtos={produtos}
+            tipoAcesso={tipoAcesso}
+            usuarioLogado={usuarioLogado}
+          />
+        )}
       </main>
     </div>
   );
