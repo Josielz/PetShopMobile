@@ -39,7 +39,14 @@ npm ci
 npm run dev
 ```
 
-O endereço local é informado pelo Vite no terminal. A interface atual não realiza chamadas para a API.
+O endereço local é informado pelo Vite no terminal (normalmente `http://localhost:5173`). A interface consome a API em `http://localhost:3000`; para outro endereço, crie `Frontend/.env` a partir de `Frontend/.env.example` e ajuste `VITE_API_URL`.
+
+### Primeiro acesso
+
+1. Aplique as migrations de `database/migrations/` no Supabase.
+2. Crie um usuário em **Authentication → Users** no painel do Supabase (o perfil `FUNCIONARIO` é criado automaticamente).
+3. Para torná-lo administrador, execute no SQL Editor: `UPDATE public.perfis SET tipo = 'ADMIN', nome = 'Seu nome' WHERE id = '<uuid-do-usuario>';`
+4. Inicie backend e frontend e entre com o e-mail e a senha desse usuário.
 
 ## Validação
 

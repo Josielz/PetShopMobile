@@ -19,6 +19,22 @@ function parsePort(value) {
 
 const port = parsePort(process.env.PORT ?? DEFAULT_PORT);
 
+const DEFAULT_CORS_ORIGINS = ['http://localhost:5173', 'http://127.0.0.1:5173'];
+
+// Lista de origens separadas por vírgula. Use * para liberar qualquer origem.
+function parseCorsOrigins(value) {
+  if (!value?.trim()) {
+    return DEFAULT_CORS_ORIGINS;
+  }
+
+  return value
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+}
+
+const corsOrigins = parseCorsOrigins(process.env.CORS_ORIGIN);
+
 function getRequiredEnvironmentVariable(name) {
   const value = process.env[name]?.trim();
 
@@ -38,4 +54,4 @@ function getSupabaseConfig() {
   };
 }
 
-module.exports = { getSupabaseConfig, port };
+module.exports = { corsOrigins, getSupabaseConfig, port };

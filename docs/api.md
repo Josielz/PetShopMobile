@@ -8,7 +8,9 @@
 - erros retornam `{ "message": "..." }`;
 - rotas inexistentes retornam HTTP `404`.
 
-Não há prefixo global como `/api` ou `/v1` e não existe configuração de CORS no backend.
+Não há prefixo global como `/api` ou `/v1`.
+
+CORS: as origens permitidas vêm da variável `CORS_ORIGIN` (lista separada por vírgulas; `*` libera todas). Requisições `OPTIONS` (preflight) retornam `204`. Corpos JSON malformados retornam `400` com `{ "message": "JSON inválido." }`.
 
 ## Saúde
 

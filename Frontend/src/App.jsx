@@ -1,41 +1,104 @@
-
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import './App.css'
 import AdminDashboard from './adminDashboard'
+import {
+  clearSession,
+  getCurrentUser,
+  loadSession,
+  login,
+  saveSession,
+} from './services/api'
 
 function App() {
-  const [tipoAcesso, setTipoAcesso] = useState('')
-  const [usuario, setUsuario] = useState('')
+  const [session, setSession] = useState(loadSession)
+  const [verificando, setVerificando] = useState(() => loadSession() !== null)
+  const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState('')
+  const [enviando, setEnviando] = useState(false)
 
-  const handleLogin = (e) => {
-    e.preventDefault()
-    setErro('')
+  const token = session?.accessToken
 
-    if (
-      tipoAcesso === 'admin' &&
-      usuario === 'admin' &&
-      senha === 'Admin@123'
-    ) {
-      return
+  // Mantém a sessão salva no navegador sempre que ela mudar.
+  useEffect(() => {
+    if (session) saveSession(session)
+  }, [session])
+
+  // Ao abrir o sistema com uma sessão salva, confirma o token no backend.
+  useEffect(() => {
+    if (!verificando || !token) {
+      return undefined
     }
 
-    setErro('Usuário ou senha incorretos!')
+    let ativo = true
+
+    getCurrentUser(token)
+      .then((user) => {
+        if (ativo) setSession((atual) => (atual ? { ...atual, user } : atual))
+      })
+      .catch((error) => {
+        if (ativo && (error.status === 401 || error.status === 404)) {
+          clearSession()
+          setSession(null)
+        }
+      })
+      .finally(() => {
+        if (ativo) setVerificando(false)
+      })
+
+    return () => {
+      ativo = false
+    }
+  }, [token, verificando])
+
+  const handleLogin = async (e) => {
+    e.preventDefault()
+    setErro('')
+    setEnviando(true)
+
+    try {
+      const dados = await login(email.trim(), senha)
+      setSession({
+        accessToken: dados.accessToken,
+        expiresAt: dados.expiresAt,
+        user: dados.user,
+      })
+      setSenha('')
+    } catch (error) {
+      setErro(error.message)
+    } finally {
+      setEnviando(false)
+    }
   }
 
-  if (
-    tipoAcesso === 'admin' &&
-    usuario === 'admin' &&
-    senha === 'Admin@123'
-  ) {
-    return <AdminDashboard />
+  const handleLogout = useCallback(() => {
+    clearSession()
+    setSession(null)
+    setSenha('')
+    setErro('')
+  }, [])
+
+  if (verificando) {
+    return (
+      <div className="login-container">
+        <p className="login-loading">Carregando...</p>
+      </div>
+    )
+  }
+
+  if (session) {
+    return (
+      <AdminDashboard
+        token={session.accessToken}
+        user={session.user}
+        onLogout={handleLogout}
+      />
+    )
   }
 
   return (
     <div className="login-container">
       <div className="login-card">
-
         <div className="login-logo">
           <span>🐾</span>
           <h1>PetShop</h1>
@@ -43,51 +106,45 @@ function App() {
         </div>
 
         <h2>Bem-vindo!</h2>
-        <p className="login-subtitle">
-          Faça login para acessar o sistema.
-        </p>
+        <p className="login-subtitle">Faça login para acessar o sistema.</p>
 
         <form onSubmit={handleLogin}>
-          <label>Tipo de acesso</label>
-          <select
-            value={tipoAcesso}
-            onChange={(e) => setTipoAcesso(e.target.value)}
-            required
-          >
-            <option value="">Selecione seu acesso</option>
-            <option value="admin">Administrador</option>
-            <option value="funcionario">Funcionário</option>
-          </select>
-
-          <label>Usuário</label>
+          <label htmlFor="email">E-mail</label>
           <input
-            type="text"
-            placeholder="Digite seu usuário"
-            value={usuario}
-            onChange={(e) => setUsuario(e.target.value)}
+            id="email"
+            type="email"
+            placeholder="Digite seu e-mail"
+            autoComplete="username"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             required
           />
 
-          <label>Senha</label>
+          <label htmlFor="senha">Senha</label>
           <input
+            id="senha"
             type="password"
             placeholder="Digite sua senha"
+            autoComplete="current-password"
             value={senha}
             onChange={(e) => setSenha(e.target.value)}
             required
           />
 
-          {erro && <p style={{ color: 'red' }}>{erro}</p>}
+          {erro && (
+            <p className="login-error" role="alert">
+              {erro}
+            </p>
+          )}
 
-          <button type="submit">
-            Entrar no sistema
+          <button type="submit" disabled={enviando}>
+            {enviando ? 'Entrando...' : 'Entrar no sistema'}
           </button>
         </form>
 
         <p className="login-footer">
           PetShop © 2026 - Todos os direitos reservados
         </p>
-
       </div>
     </div>
   )

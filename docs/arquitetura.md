@@ -40,11 +40,11 @@ routes -> controllers -> services -> repositories
 - `services` implementam regras de negócio e traduzem falhas para erros da aplicação;
 - `repositories` encapsulam chamadas ao cliente Supabase.
 
-O módulo `health` possui apenas rota e controller porque não contém regra de negócio nem acesso a dados. Middlewares compartilhados tratam autenticação, rotas inexistentes e erros.
+O módulo `health` possui apenas rota e controller porque não contém regra de negócio nem acesso a dados. Middlewares compartilhados tratam CORS, autenticação, rotas inexistentes e erros.
 
 ## Frontend
 
-A entrada da aplicação é `Frontend/src/main.jsx`. O componente `App` mantém o estado do formulário de login e alterna localmente para `AdminDashboard`. Não há biblioteca de roteamento, cliente HTTP ou SDK do Supabase instalado no frontend.
+A entrada da aplicação é `Frontend/src/main.jsx`. O componente `App` controla a sessão: exibe o formulário de login, autentica pela API e, com sessão válida, renderiza `AdminDashboard` (`src/adminDashboard.jsx`), que alterna entre as seções Visão geral, Serviços e Meu perfil. As chamadas HTTP ficam centralizadas em `src/services/api.js`. Não há biblioteca de roteamento nem SDK do Supabase no frontend.
 
 ## Persistência
 

@@ -8,9 +8,9 @@ O Pet Shop é um projeto acadêmico de sistema web. A implementação reúne uma
 
 O frontend contém:
 
-- formulário visual de login com seleção de perfil;
-- validação local demonstrativa;
-- painel administrativo estático com indicadores e opções de navegação sem ações associadas.
+- login por e-mail e senha integrado à API, com sessão persistida no navegador;
+- painel com indicadores de serviços, listagem de serviços e dados do perfil;
+- encerramento de sessão manual ou automático quando o token expira.
 
 O backend contém:
 
@@ -27,7 +27,7 @@ O banco contém:
 - serviços com nome, preço e indicação de atividade;
 - políticas de Row Level Security para leitura autenticada.
 
-Não existem no código atual operações de cadastro de funcionários, clientes, pets, produtos, vacinas, atendimentos ou relatórios. Os controles visuais correspondentes no painel não possuem integração ou regras de negócio.
+Não existem no código atual operações de cadastro de funcionários, clientes, pets, produtos, vacinas, atendimentos ou relatórios. Esses módulos ficam como próximas etapas do projeto.
 
 ## Autoria e responsabilidades registradas
 

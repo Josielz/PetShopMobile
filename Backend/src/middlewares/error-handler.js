@@ -1,4 +1,9 @@
 function errorHandler(error, _request, response, _next) {
+  // Corpo JSON malformado enviado ao express.json().
+  if (error.type === 'entity.parse.failed') {
+    return response.status(400).json({ message: 'JSON inválido.' });
+  }
+
   const statusCode = Number.isInteger(error.statusCode)
     ? error.statusCode
     : 500;

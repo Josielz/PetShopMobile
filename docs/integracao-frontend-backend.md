@@ -2,11 +2,20 @@
 
 ## Integração atual
 
-Frontend e backend estão no mesmo repositório, mas funcionam como aplicações npm independentes. A interface React atual não realiza requisições HTTP, não importa um cliente Supabase e não declara uma URL para a API.
+Frontend e backend estão no mesmo repositório e funcionam como aplicações npm independentes. A comunicação é feita por `fetch` no módulo `Frontend/src/services/api.js`, que usa a URL definida em `VITE_API_URL` (padrão `http://localhost:3000`).
 
-O login exibido no frontend compara dados localmente e abre o dashboard estático. Portanto, ele não consome `POST /auth/login`, não armazena tokens e não consulta `GET /auth/me`.
+Fluxo implementado:
 
-Os indicadores e botões do dashboard também não consomem `GET /servicos` nem qualquer outro endpoint.
+1. a tela de login envia e-mail e senha para `POST /auth/login`;
+2. o `accessToken`, `expiresAt` e os dados do usuário são guardados no `localStorage` (`petshop.session`);
+3. ao reabrir o sistema com sessão salva, o frontend confirma o token em `GET /auth/me`; tokens inválidos ou expirados encerram a sessão;
+4. o painel consome `GET /servicos` para exibir indicadores (total, ativos e inativos) e a tabela de serviços;
+5. qualquer resposta `401` durante o uso encerra a sessão e retorna ao login;
+6. o botão "Sair do sistema" apaga a sessão local.
+
+O título do painel e o tipo de acesso exibido vêm do campo `tipo` do perfil (`ADMIN` ou `FUNCIONARIO`). O frontend nunca recebe a chave `service_role`.
+
+O backend libera CORS para as origens listadas em `CORS_ORIGIN` (padrão: `http://localhost:5173` e `http://127.0.0.1:5173`).
 
 ## Contrato disponível no backend
 
@@ -20,4 +29,4 @@ A API disponibiliza:
 | `GET` | `/servicos` | Sim | Listagem de serviços. |
 | `GET` | `/servicos/:id` | Sim | Consulta de um serviço. |
 
-Os contratos completos estão em [API HTTP](api.md). O backend não configura CORS; chamadas do navegador originadas em outra porta não possuem liberação explícita no código atual.
+Os contratos completos estão em [API HTTP](api.md).

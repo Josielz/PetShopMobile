@@ -14,8 +14,12 @@ npm test
 
 `npm run check` verifica a sintaxe dos arquivos JavaScript do backend e dos testes.
 
-A suíte contém oito casos:
+A suíte contém doze casos:
 
+- `GET /health` retorna `ok`;
+- rota inexistente retorna `404`;
+- preflight CORS da origem permitida;
+- origem não permitida sem cabeçalho CORS;
 - credenciais obrigatórias no login;
 - Bearer token obrigatório em `/auth/me`;
 - autenticação obrigatória em `/servicos`;

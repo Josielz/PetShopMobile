@@ -24,6 +24,7 @@ Crie um arquivo `.env` a partir de `.env.example`. As variáveis reconhecidas s�
 | `PORT` | Não | Porta HTTP. O padrão é `3000`. |
 | `SUPABASE_URL` | Sim | URL do projeto Supabase. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Sim | Chave privilegiada usada somente pelo backend. |
+| `CORS_ORIGIN` | Não | Origens do frontend liberadas, separadas por vírgula. Padrão: `http://localhost:5173,http://127.0.0.1:5173`. |
 
 O arquivo `.env` é carregado explicitamente a partir da raiz de `Backend/`. Valores ausentes para as configurações do Supabase impedem a inicialização dos módulos que usam o cliente.
 
@@ -56,7 +57,11 @@ npm run lint
 npm run preview
 ```
 
-O frontend não declara variáveis de ambiente nem endereço de API.
+Variável opcional (arquivo `Frontend/.env`, a partir de `Frontend/.env.example`):
+
+| Variável | Obrigatória | Finalidade |
+|---|---:|---|
+| `VITE_API_URL` | Não | Endereço da API. Padrão: `http://localhost:3000`. |
 
 ## Proteção de configuração
 
