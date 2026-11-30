@@ -1,0 +1,82 @@
+/* PAINEL DO FUNCIONÁRIO (reaproveita a base de adminDashboard.css) */
+.user-dashboard .admin-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.user-card-link {
+  border: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.user-card-link:focus-visible {
+  outline: 3px solid #f5c928;
+  outline-offset: 2px;
+}
+
+.user-panel {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #0000000d;
+}
+
+.user-info {
+  color: #788397;
+}
+
+.user-error {
+  background: #fdecea;
+  color: #a93226;
+  border: 1px solid #f5c6c0;
+  padding: 15px 20px;
+  border-radius: 10px;
+}
+
+.user-table-wrapper {
+  overflow-x: auto;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.user-table th,
+.user-table td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.user-table th {
+  color: #69758a;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.user-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.user-badge.ativo {
+  background: #e3f6ea;
+  color: #1e7b45;
+}
+
+.user-badge.inativo {
+  background: #fdecea;
+  color: #a93226;
+}
+
+@media (max-width: 900px) {
+  .user-dashboard .admin-cards {
+    grid-template-columns: 1fr;
+  }
+}

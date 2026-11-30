@@ -13,7 +13,12 @@ Fluxo implementado:
 5. qualquer resposta `401` durante o uso encerra a sessão e retorna ao login;
 6. o botão "Sair do sistema" apaga a sessão local.
 
-O título do painel e o tipo de acesso exibido vêm do campo `tipo` do perfil (`ADMIN` ou `FUNCIONARIO`). O frontend nunca recebe a chave `service_role`.
+O campo `tipo` do perfil define qual painel é aberto após o login:
+
+- `ADMIN`: Painel Administrativo (`adminDashboard.jsx`), com funcionários, pets, produtos e relatórios;
+- `FUNCIONARIO`: Área do Funcionário (`UserDashboard.jsx`), com início, pets, produtos e a lista de serviços vinda de `GET /servicos`. O funcionário não acessa o cadastro de funcionários nem os relatórios.
+
+Os dois painéis compartilham os registros de pets e produtos guardados no `localStorage`. Essa separação é apenas de interface: o backend ainda não aplica autorização por papel. O frontend nunca recebe a chave `service_role`.
 
 O backend libera CORS para as origens listadas em `CORS_ORIGIN` (padrão: `http://localhost:5173` e `http://127.0.0.1:5173`).
 

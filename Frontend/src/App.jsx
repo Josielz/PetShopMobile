@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import './App.css'
 import AdminDashboard from './adminDashboard'
+import UserDashboard from './UserDashboard'
 import {
   clearSession,
   getCurrentUser,
@@ -87,6 +88,17 @@ function App() {
   }
 
   if (session) {
+    // O tipo vem do perfil no banco (ADMIN ou FUNCIONARIO).
+    if (session.user?.tipo !== 'ADMIN') {
+      return (
+        <UserDashboard
+          token={session.accessToken}
+          user={session.user}
+          onLogout={handleLogout}
+        />
+      )
+    }
+
     return (
       <AdminDashboard
         token={session.accessToken}
